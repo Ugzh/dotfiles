@@ -9,3 +9,7 @@ x-scheme-handler/obsidian=obsidian.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
 application/pdf=org.gnome.Papers.desktop
 x-scheme-handler/zaap=ankama-zaap.desktop
+x-scheme-handler/ganymede=ganymede-handler.desktop
+x-scheme-handler/codex=chatgpt.desktop
+x-scheme-handler/jay=jay-url-handler.desktop
+x-scheme-handler/beacode=jay-url-handler.desktop

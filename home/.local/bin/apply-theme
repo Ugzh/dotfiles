@@ -28,9 +28,9 @@ render_template() {
 
 if [ "$#" -gt 0 ]; then
   case "$1" in
-    ultraviolet|night|obsidian-rose|catppuccin-mocha|gruvbox-soft-dark|gruvbox-soft-light|elysia-light|elysia-dark|nord|oxocarbon|seoul256-dark|cool-panda|melange-dark|platinum-night) preset="$presets_dir/$1.env" ;;
+    ultraviolet|night|obsidian-rose|catppuccin-mocha|catppuccin-latte|gruvbox-soft-dark|gruvbox-soft-light|elysia-light|elysia-dark|nord|oxocarbon|oxocarbon-light|seoul256-dark|cool-panda|melange-dark|platinum-night) preset="$presets_dir/$1.env" ;;
     *)
-      printf 'unknown theme: %s (expected obsidian-rose, catppuccin-mocha, gruvbox-soft-dark, melange-dark, gruvbox-soft-light, elysia-light, elysia-dark, nord, oxocarbon, seoul256-dark, cool-panda or platinum-night)\n' "$1" >&2
+      printf 'unknown theme: %s (expected obsidian-rose, catppuccin-mocha, catppuccin-latte, gruvbox-soft-dark, melange-dark, gruvbox-soft-light, elysia-light, elysia-dark, nord, oxocarbon, oxocarbon-light, seoul256-dark, cool-panda or platinum-night)\n' "$1" >&2
       exit 2
       ;;
   esac
@@ -59,6 +59,12 @@ if [ -f "$wallpaper_override" ]; then
   set -a
   . "$wallpaper_override"
   set +a
+fi
+
+# Theme-mode synchronization should keep the wallpaper selected in DMS,
+# including the lock/greeter still derived from it.
+if [ "${APPLY_THEME_WALLPAPER:-1}" = 0 ]; then
+  THEME_WALLPAPER=
 fi
 
 # A missing wallpaper must not leave the desktop half-switched. Keep the
@@ -118,9 +124,6 @@ export THEME_LOCK_WALLPAPER
 render_template "$theme_dir/waybar.css.tmpl" "$theme_dir/waybar.css"
 render_template "$config_home/fuzzel/fuzzel.ini.tmpl" "$config_home/fuzzel/fuzzel.ini"
 render_template "$config_home/mako/config.tmpl" "$config_home/mako/config"
-render_template "$config_home/swaylock/config.tmpl" "$config_home/swaylock/config"
-render_template "$config_home/gtklock/config.ini.tmpl" "$config_home/gtklock/config.ini"
-render_template "$config_home/gtklock/style.css.tmpl" "$config_home/gtklock/style.css"
 render_template "$config_home/kitty/theme.conf.tmpl" "$config_home/kitty/theme.conf"
 render_template "$config_home/tmux/theme.conf.tmpl" "$config_home/tmux/theme.conf"
 render_template "$config_home/nvim/lua/generated-theme.lua.tmpl" "$config_home/nvim/lua/generated-theme.lua"
@@ -131,6 +134,7 @@ else
 fi
 render_template "$config_home/niri/theme.kdl.tmpl" "$config_home/niri/theme.kdl"
 render_template "$config_home/quickshell/theme.js.tmpl" "$config_home/quickshell/theme.js"
+render_template "$theme_dir/dms-theme.json.tmpl" "$config_home/DankMaterialShell/themes/desktop-palette/theme.json"
 render_template "$config_home/gtk-3.0/settings.ini.tmpl" "$config_home/gtk-3.0/settings.ini"
 render_template "$config_home/gtk-3.0/gtk.css.tmpl" "$config_home/gtk-3.0/gtk.css"
 render_template "$config_home/gtk-4.0/settings.ini.tmpl" "$config_home/gtk-4.0/settings.ini"
@@ -201,15 +205,17 @@ if [ -f "$config_home/waybar/style.css" ]; then
   touch "$config_home/waybar/style.css"
 fi
 
-# Quickshell caches imported JavaScript libraries across QML hot reloads.
-# Restart the active shell so the freshly generated theme.js is re-imported,
-# and stop Cava helpers left behind by previous hot reloads.
-if command -v qs >/dev/null 2>&1 && [ -f "$config_home/quickshell/shell.qml" ]; then
-  quickshell_uid=$(id -u)
-  qs kill -p "$config_home/quickshell" >/dev/null 2>&1 || true
-  pkill -f "$config_home/quickshell/scripts/cava.sh" 2>/dev/null || true
-  pkill -f "cava -p ${TMPDIR:-/tmp}/quickshell_cava_${quickshell_uid}_" 2>/dev/null || true
-  qs -p "$config_home/quickshell" -d >/dev/null 2>&1 || true
+# The former custom Quickshell bar is kept on disk for reference, but DMS is
+# now the active shell. Do not restart the old bar when applying a theme.
+
+# Keep DMS on the same light/dark mode as the selected desktop palette. The
+# custom theme JSON above is watched by DMS and reloads the bar colors live.
+if command -v dms >/dev/null 2>&1; then
+  case "$THEME_COLOR_SCHEME" in
+    prefer-light) dms_mode=light ;;
+    *) dms_mode=dark ;;
+  esac
+  dms ipc call theme "$dms_mode" >/dev/null 2>&1 || true
 fi
 
 if command -v makoctl >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; then
@@ -219,12 +225,26 @@ fi
 if command -v gsettings >/dev/null 2>&1; then
   gsettings set org.gnome.desktop.interface color-scheme "$THEME_COLOR_SCHEME" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface gtk-theme "$THEME_GTK_THEME" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface font-name "$THEME_FONT 11" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface monospace-font-name "$THEME_FONT 11" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-theme "$THEME_CURSOR" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-size "$THEME_CURSOR_SIZE" 2>/dev/null || true
 fi
 
 if pgrep -x kitty >/dev/null 2>&1; then
   pkill -USR1 -x kitty 2>/dev/null || true
+fi
+
+# Reload the generated palette in Neovim instances that expose a server
+# socket, so a DMS light/dark toggle also updates editors already open.
+if command -v nvim >/dev/null 2>&1; then
+  nvim_runtime_dir=${XDG_RUNTIME_DIR:-"/run/user/$(id -u)"}
+  for nvim_socket in "$nvim_runtime_dir"/nvim.*.0; do
+    [ -S "$nvim_socket" ] || continue
+    nvim --server "$nvim_socket" --remote-send \
+      '<Cmd>lua package.loaded["generated-theme"]=nil; package.loaded["ugzher.core.theme-preview"]=nil; require("ugzher.core.theme-preview").apply(require("generated-theme"))<CR>' \
+      >/dev/null 2>&1 || true
+  done
 fi
 
 if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then
@@ -250,9 +270,9 @@ fi
 
 if [ "${APPLY_THEME_WALLPAPER:-1}" != 0 ] && \
    [ -n "${THEME_WALLPAPER:-}" ] && \
-   [ -n "${WAYLAND_DISPLAY:-}" ] && \
-   command -v swaybg >/dev/null 2>&1; then
-  /home/Ugzher/.local/bin/apply-wallpaper >/dev/null 2>&1 &
+   command -v dms >/dev/null 2>&1; then
+  dms ipc call wallpaper set "$THEME_WALLPAPER" >/dev/null 2>&1 || \
+    printf 'warning: DMS could not set wallpaper: %s\n' "$THEME_WALLPAPER" >&2
 fi
 
 printf 'theme %s applied from %s\n' "$THEME_NAME" "$theme_env"

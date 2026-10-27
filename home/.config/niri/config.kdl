@@ -274,9 +274,10 @@ include "theme.kdl"
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// Barre principale : Quickshell. Pour revenir à Waybar, inverser les deux lignes.
+// Barre principale : DankMaterialShell (Quickshell). Pour revenir à Waybar,
+// commenter la ligne DMS et décommenter la ligne Waybar.
 // spawn-at-startup "waybar"
-spawn-at-startup "qs"
+spawn-at-startup "dms" "run" "-c" "/home/Ugzher/.config/theme/dms-power-menu"
 
 spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
 spawn-at-startup "sh" "-c" "wl-paste --type image --watch cliphist store"
@@ -379,7 +380,10 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+RETURN hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+R repeat=false hotkey-overlay-title="Application Launcher: DMS" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+Shift+S repeat=false hotkey-overlay-title="Snippets: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" ";"; }
+    Mod+Shift+B repeat=false hotkey-overlay-title="Vivaldi Search: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "tab "; }
+    Mod+Alt+E repeat=false hotkey-overlay-title="Emoji & Symbols: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "em "; }
     Mod+T repeat=false hotkey-overlay-title="Choose desktop theme" { spawn "/home/Ugzher/.local/bin/theme-menu"; }
     Super+Shift+W repeat=false hotkey-overlay-title="Choose wallpaper: DMS" { spawn "dms" "ipc" "call" "settings" "openWith" "wallpaper"; }
     Mod+Shift+Return hotkey-overlay-title="Power Menu: DMS" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
@@ -629,9 +633,11 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
+    // Capture native avec Fn+Print ; Quick Capture avec Fn+Shift+Print.
     Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Shift+Print { spawn "dms" "ipc" "call" "quickCapture" "screenshot" "region" "edit"; }
+    Ctrl+Print { spawn "dms" "ipc" "call" "quickCapture" "screenshot" "full" "edit"; }
+    Alt+Print { spawn "dms" "ipc" "call" "quickCapture" "screenshot" "window" "edit"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -651,3 +657,8 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+// DMS Include Configs
+include "dms/layout.kdl"
+include "dms/binds.kdl"
+include "dms/windowrules.kdl"
