@@ -586,6 +586,12 @@ return {
 		vim.lsp.config("docker_language_server", {
 			initializationOptions = { telemetry = "off" },
 		})
+		local marksman_icu = vim.fn.expand("~/.local/libicu76/usr/lib/x86_64-linux-gnu")
+		if vim.fn.isdirectory(marksman_icu) == 1 then
+			vim.lsp.config("marksman", {
+				cmd_env = { LD_LIBRARY_PATH = marksman_icu },
+			})
+		end
 		vim.lsp.config("rust_analyzer", {
 			settings = { ["rust-analyzer"] = { check = { command = "clippy", extraArgs = { "--no-deps" } } } },
 		})
