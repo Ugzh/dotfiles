@@ -38,7 +38,14 @@ mkdir -p "$recordings_dir"
 timestamp=$(date '+%Y-%m-%d_%H-%M-%S')
 recorded_file="$recordings_dir/Capture_$timestamp.mp4"
 
+focused_output=$(niri msg -j focused-output 2>>"$log_file" | jq -r '.name // empty')
+if [ -z "$focused_output" ]; then
+    notify "Échec de l’enregistrement" "Impossible de déterminer l’écran actif. Journal : $log_file"
+    exit 1
+fi
+
 /home/Ugzher/.local/bin/wf-recorder \
+    --output "$focused_output" \
     --file "$recorded_file" \
     --codec libopenh264 \
     --codec-param complexity=0 \

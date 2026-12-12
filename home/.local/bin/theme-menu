@@ -2,6 +2,10 @@
 set -eu
 
 choice=$(printf '%s\n' \
+  'Lackluster' \
+  'Vague' \
+  'Anthracite Bordeaux Dark' \
+  'Anthracite Bordeaux Light' \
   'Ayu Dark' \
   'Ayu Mirage' \
   'Ayu Light' \
@@ -15,15 +19,23 @@ choice=$(printf '%s\n' \
   'Obsidian Rose' \
   'Platinum Night' \
   'Seoul256 Dark' \
+  'Kanagawa Paper Dark' \
+  'Kanagawa Paper Light' \
+  'Brutalist Sunset' \
+  'Brutalist Sunrise' \
   'Cool Panda' | \
   fuzzel --dmenu \
     --prompt='󰔎  Theme > ' \
     --placeholder='Choose a desktop theme...' \
-    --lines=14 \
+    --lines=16 \
     --width=32 \
     --no-sort) || exit 0
 
 case "$choice" in
+  'Lackluster') theme=lackluster ;;
+  'Vague') theme=vague ;;
+  'Anthracite Bordeaux Dark') theme=anthracite-bordeaux-dark ;;
+  'Anthracite Bordeaux Light') theme=anthracite-bordeaux-light ;;
   'Ayu Dark') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py dark ;;
   'Ayu Mirage') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py mirage ;;
   'Ayu Light') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py light ;;
@@ -37,6 +49,10 @@ case "$choice" in
   'Obsidian Rose') theme=obsidian-rose ;;
   'Platinum Night') theme=platinum-night ;;
   'Seoul256 Dark') theme=seoul256-dark ;;
+  'Kanagawa Paper Dark') theme=kanagawa-paper-dark ;;
+  'Kanagawa Paper Light') theme=kanagawa-paper-light ;;
+  'Brutalist Sunset') theme=brutalist-sunset ;;
+  'Brutalist Sunrise') theme=brutalist-sunrise ;;
   'Cool Panda') theme=cool-panda ;;
   *) exit 0 ;;
 esac

@@ -6,8 +6,8 @@ format = "$username$hostname$directory$git_branch$git_status$nodejs$character"
 
 [username]
 show_always = true
-format = "[$user](accent)"
-style_user = "accent"
+format = "[$user](bold accent)"
+style_user = "bold accent"
 style_root = "red"
 
 [hostname]
@@ -17,7 +17,7 @@ format = "[@$hostname](bright)[:: ](fg_dim)"
 
 [directory]
 format = "[$path ]($style)"
-style = "bright"
+style = "bold fg"
 truncation_length = 1
 truncate_to_repo = true
 read_only = " ro"
@@ -25,13 +25,13 @@ read_only = " ro"
 [git_branch]
 symbol = ""
 format = "[$branch ]($style)"
-style = "cyan"
+style = "bold cyan"
 truncation_length = 24
 truncation_symbol = "…"
 
 [git_status]
 format = "[$all_status$ahead_behind ]($style)"
-style = "pink"
+style = "bold pink"
 conflicted = "≠${count}"
 ahead = "⇡${count}"
 behind = "⇣${count}"
@@ -46,8 +46,8 @@ deleted = "x${count}"
 [nodejs]
 symbol = ""
 format = "[node $version ]($style)"
-style = "cyan"
-not_capable_style = "cyan"
+style = "bright"
+not_capable_style = "bright"
 version_format = "${major}"
 
 [character]
@@ -60,6 +60,7 @@ vimcmd_replace_symbol = "[❮ ](bold warning)"
 vimcmd_visual_symbol = "[❮ ](bold pink)"
 
 [palettes.desktop]
+fg = "#${THEME_FG}"
 accent = "#${THEME_ACCENT}"
 bright = "#${THEME_BRIGHT}"
 cyan = "#${THEME_CYAN}"

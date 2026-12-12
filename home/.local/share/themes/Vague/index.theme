@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Vague
+Comment=Vague palette over native Adwaita widgets
+
+[X-GNOME-Metatheme]
+GtkTheme=Vague
+CursorTheme=Adwaita

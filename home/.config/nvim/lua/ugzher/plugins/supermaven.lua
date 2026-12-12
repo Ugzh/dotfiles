@@ -9,10 +9,6 @@ return {
 				clear_suggestion = "<C-]>",
 			},
 			log_level = "off",
-			condition = function()
-				local blink = package.loaded["blink.cmp"]
-				return blink ~= nil and blink.is_visible()
-			end,
 		})
 	end,
 }

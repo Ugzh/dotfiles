@@ -34,6 +34,8 @@ export THEME_PICKER_NORD_WALLPAPER="$(wallpaper_for nord)"
 export THEME_PICKER_PLATINUM_NIGHT_WALLPAPER="$(wallpaper_for platinum-night)"
 export THEME_PICKER_OXOCARBON_WALLPAPER="$(wallpaper_for oxocarbon)"
 export THEME_PICKER_SEOUL256_DARK_WALLPAPER="$(wallpaper_for seoul256-dark)"
+export THEME_PICKER_BRUTALIST_SUNSET_WALLPAPER="$(wallpaper_for brutalist-sunset)"
+export THEME_PICKER_BRUTALIST_SUNRISE_WALLPAPER="$(wallpaper_for brutalist-sunrise)"
 export THEME_PICKER_COOL_PANDA_WALLPAPER="$(wallpaper_for cool-panda)"
 
 exec qs -p "$picker_dir" -d

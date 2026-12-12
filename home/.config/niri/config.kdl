@@ -277,7 +277,7 @@ include "theme.kdl"
 // Barre principale : DankMaterialShell (Quickshell). Pour revenir à Waybar,
 // commenter la ligne DMS et décommenter la ligne Waybar.
 // spawn-at-startup "waybar"
-spawn-at-startup "dms" "run" "-c" "/home/Ugzher/.config/theme/dms-power-menu"
+spawn-at-startup "dms" "run"
 
 spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
 spawn-at-startup "sh" "-c" "wl-paste --type image --watch cliphist store"
@@ -351,6 +351,13 @@ window-rule {
     // block-out-from "screencast"
 }
 
+window-rule {
+    match app-id="^quick-note$"
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 0.7; }
+}
+
 // Keep one shared silhouette across every application and color preset.
 window-rule {
     geometry-corner-radius 14
@@ -371,9 +378,10 @@ binds {
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Alt+H hotkey-overlay-title="Afficher les raccourcis" { show-hotkey-overlay; }
 
-    Mod+V {
-      spawn "/home/Ugzher/.local/bin/clipboard-history";
+    Mod+V repeat=false hotkey-overlay-title="Clipboard History: DMS" {
+      spawn "dms" "ipc" "call" "clipboard" "toggle";
     }
 
     Alt+V hotkey-overlay-title="Color Picker" { spawn "/home/Ugzher/.local/bin/color-picker"; }
@@ -385,8 +393,13 @@ binds {
     Mod+Shift+B repeat=false hotkey-overlay-title="Vivaldi Search: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "tab "; }
     Mod+Alt+E repeat=false hotkey-overlay-title="Emoji & Symbols: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "em "; }
     Mod+T repeat=false hotkey-overlay-title="Choose desktop theme" { spawn "/home/Ugzher/.local/bin/theme-menu"; }
-    Super+Shift+W repeat=false hotkey-overlay-title="Choose wallpaper: DMS" { spawn "dms" "ipc" "call" "settings" "openWith" "wallpaper"; }
+    Super+Shift+W repeat=false hotkey-overlay-title="Choose wallpaper: Carousel" { spawn "dms" "ipc" "call" "wallpaperCarousel" "toggle"; }
     Mod+Shift+Return hotkey-overlay-title="Power Menu: DMS" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+N repeat=false hotkey-overlay-title="New Note: Writer" { spawn "/home/Ugzher/.local/bin/quick-note"; }
+    Mod+Shift+N repeat=false hotkey-overlay-title="Quick Notes: DMS" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
+    Mod+Alt+N repeat=false hotkey-overlay-title="Retrouver un brouillon" { spawn "/home/Ugzher/.local/bin/quick-note" "--list"; }
+    Mod+Alt+D repeat=false hotkey-overlay-title="Concentration : silence pendant 45 min" { spawn "/home/Ugzher/.local/bin/focus-mode"; }
+    Mod+Alt+L repeat=false hotkey-overlay-title="Éclairage nocturne : activer/désactiver" { spawn "dms" "ipc" "call" "night" "toggle"; }
     Mod+Alt+R repeat=false hotkey-overlay-title="Start/Stop Screen Recording" { spawn "/home/Ugzher/.local/bin/toggle-screen-recording"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.

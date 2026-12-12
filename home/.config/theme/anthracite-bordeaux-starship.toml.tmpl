@@ -1,0 +1,102 @@
+# Screenshot-inspired prompt, used only by Anthracite Bordeaux presets.
+add_newline = false
+palette = "desktop"
+format = "[\\[](pink)$username$hostname[ ](fg)$directory[\\]](pink)$git_branch$nodejs$deno$bun$python$rust$golang$java$kotlin$php$ruby$dotnet$swift$elixir$gleam$lua$dart$c$cpp$character"
+
+[username]
+show_always = true
+format = "[$user](fg)"
+style_root = "red"
+
+[hostname]
+ssh_only = false
+trim_at = "."
+format = "[@](cyan)[$hostname](pink)"
+
+[directory]
+format = "[$path]($style)"
+style = "cyan"
+truncation_length = 3
+truncate_to_repo = false
+home_symbol = "~"
+
+[git_branch]
+symbol = " "
+format = "[\\[$symbol$branch\\]]($style)"
+style = "pink"
+
+[nodejs]
+symbol = " "
+format = "[\\[$symbol$version\\]](cyan)"
+
+[deno]
+format = "[\\[$symbol$version\\]]($style)"
+
+[bun]
+format = "[\\[$symbol$version\\]]($style)"
+
+[python]
+symbol = " "
+format = "[\\[$symbol$version( \\($virtualenv\\))\\]]($style)"
+
+[rust]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[golang]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[java]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[kotlin]
+format = "[\\[$symbol$version\\]]($style)"
+
+[php]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[ruby]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[dotnet]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[swift]
+format = "[\\[$symbol$version\\]]($style)"
+
+[elixir]
+format = "[\\[$symbol$version\\]]($style)"
+
+[gleam]
+format = "[\\[$symbol$version\\]]($style)"
+
+[lua]
+symbol = " "
+format = "[\\[$symbol$version\\]]($style)"
+
+[dart]
+format = "[\\[$symbol$version\\]]($style)"
+
+[c]
+format = "[\\[$symbol$version\\]]($style)"
+
+[cpp]
+disabled = false
+format = "[\\[$symbol$version\\]]($style)"
+
+[character]
+format = "$symbol "
+success_symbol = "[\\$](fg)"
+error_symbol = "[\\$](red)"
+vimcmd_symbol = "[\\$](cyan)"
+
+[palettes.desktop]
+fg = "#${THEME_FG}"
+pink = "#${THEME_PINK}"
+cyan = "#${THEME_CYAN}"
+red = "#${THEME_RED}"

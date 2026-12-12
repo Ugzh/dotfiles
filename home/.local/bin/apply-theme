@@ -5,7 +5,7 @@ config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
 theme_dir="$config_home/theme"
 theme_env="$theme_dir/current.env"
 presets_dir="$theme_dir/presets"
-theme_variables='${THEME_NAME} ${THEME_MODE} ${THEME_FONT} ${THEME_SYNTAX} ${THEME_GTK_THEME} ${THEME_CURSOR} ${THEME_CURSOR_SIZE} ${THEME_COLOR_SCHEME} ${THEME_WALLPAPER} ${THEME_WALLPAPER_MODE} ${THEME_LOCK_WALLPAPER} ${THEME_BG} ${THEME_BG_RGB} ${THEME_BG_ALT} ${THEME_BG_HIGHLIGHT} ${THEME_BG_ALPHA} ${THEME_PANEL_ALPHA} ${THEME_CODE_BG} ${THEME_CODE_BG_ALT} ${THEME_CODE_BG_HIGHLIGHT} ${THEME_FG} ${THEME_FG_DIM} ${THEME_FG_DIM_ALPHA} ${THEME_ACCENT} ${THEME_BORDER} ${THEME_BRIGHT} ${THEME_MUTED} ${THEME_WARNING} ${THEME_RECORDING} ${THEME_RED} ${THEME_YELLOW} ${THEME_ORANGE} ${THEME_BLUE} ${THEME_GREEN} ${THEME_CYAN} ${THEME_MAGENTA} ${THEME_PINK} ${THEME_TRAY_BG} ${THEME_TRAY_FG} ${THEME_SHADOW} ${THEME_TRANSPARENT}'
+theme_variables='${THEME_NAME} ${THEME_MODE} ${THEME_FONT} ${THEME_SYNTAX} ${THEME_GTK_THEME} ${THEME_PREFER_DARK} ${THEME_CURSOR} ${THEME_CURSOR_SIZE} ${THEME_COLOR_SCHEME} ${THEME_WALLPAPER} ${THEME_WALLPAPER_MODE} ${THEME_LOCK_WALLPAPER} ${THEME_BG} ${THEME_BG_RGB} ${THEME_BG_ALT} ${THEME_BG_HIGHLIGHT} ${THEME_BG_ALPHA} ${THEME_PANEL_ALPHA} ${THEME_CODE_BG} ${THEME_CODE_BG_ALT} ${THEME_CODE_BG_HIGHLIGHT} ${THEME_FG} ${THEME_FG_DIM} ${THEME_FG_DIM_ALPHA} ${THEME_ACCENT} ${THEME_BORDER} ${THEME_BRIGHT} ${THEME_MUTED} ${THEME_WARNING} ${THEME_RECORDING} ${THEME_RED} ${THEME_YELLOW} ${THEME_ORANGE} ${THEME_BLUE} ${THEME_GREEN} ${THEME_CYAN} ${THEME_MAGENTA} ${THEME_PINK} ${THEME_TRAY_BG} ${THEME_TRAY_FG} ${THEME_SHADOW} ${THEME_TRANSPARENT}'
 
 require_file() {
   if [ ! -f "$1" ]; then
@@ -28,9 +28,9 @@ render_template() {
 
 if [ "$#" -gt 0 ]; then
   case "$1" in
-    ultraviolet|night|obsidian-rose|catppuccin-mocha|catppuccin-latte|gruvbox-soft-dark|gruvbox-soft-light|elysia-light|elysia-dark|nord|oxocarbon|oxocarbon-light|seoul256-dark|cool-panda|melange-dark|platinum-night) preset="$presets_dir/$1.env" ;;
+    lackluster|vague|ultraviolet|night|obsidian-rose|catppuccin-mocha|catppuccin-latte|gruvbox-soft-dark|gruvbox-soft-light|elysia-light|elysia-dark|nord|oxocarbon|oxocarbon-light|seoul256-dark|cool-panda|melange-dark|platinum-night|anthracite-bordeaux-dark|anthracite-bordeaux-light|brutalist-sunset|brutalist-sunrise|kanagawa-paper|kanagawa-paper-dark|kanagawa-paper-light) preset="$presets_dir/$1.env" ;;
     *)
-      printf 'unknown theme: %s (expected obsidian-rose, catppuccin-mocha, catppuccin-latte, gruvbox-soft-dark, melange-dark, gruvbox-soft-light, elysia-light, elysia-dark, nord, oxocarbon, oxocarbon-light, seoul256-dark, cool-panda or platinum-night)\n' "$1" >&2
+      printf 'unknown theme: %s (expected lackluster, vague, obsidian-rose, catppuccin-mocha, catppuccin-latte, gruvbox-soft-dark, melange-dark, gruvbox-soft-light, elysia-light, elysia-dark, nord, oxocarbon, oxocarbon-light, seoul256-dark, cool-panda, platinum-night, anthracite-bordeaux-dark, anthracite-bordeaux-light, brutalist-sunset, brutalist-sunrise, kanagawa-paper-dark or kanagawa-paper-light)\n' "$1" >&2
       exit 2
       ;;
   esac
@@ -44,6 +44,12 @@ require_file "$theme_env"
 set -a
 . "$theme_env"
 set +a
+
+case "$THEME_COLOR_SCHEME" in
+  prefer-light) THEME_PREFER_DARK=false ;;
+  *) THEME_PREFER_DARK=true ;;
+esac
+export THEME_PREFER_DARK
 
 # GTK CSS needs decimal RGB channels for translucent lock-screen cards.
 theme_bg_r=${THEME_BG%????}
@@ -121,10 +127,19 @@ if [ -n "${THEME_WALLPAPER:-}" ]; then
 fi
 export THEME_LOCK_WALLPAPER
 
+obsidian_config="$HOME/Obsidian/.obsidian"
+if [ -d "$obsidian_config" ]; then
+  render_template "$theme_dir/obsidian.css.tmpl" "$obsidian_config/snippets/desktop-palette.css"
+fi
+
 render_template "$theme_dir/waybar.css.tmpl" "$theme_dir/waybar.css"
 render_template "$config_home/fuzzel/fuzzel.ini.tmpl" "$config_home/fuzzel/fuzzel.ini"
 render_template "$config_home/mako/config.tmpl" "$config_home/mako/config"
-render_template "$config_home/kitty/theme.conf.tmpl" "$config_home/kitty/theme.conf"
+if [ "$THEME_NAME" = vague ]; then
+  install -m 0644 "$theme_dir/vague-kitty.conf" "$config_home/kitty/theme.conf"
+else
+  render_template "$config_home/kitty/theme.conf.tmpl" "$config_home/kitty/theme.conf"
+fi
 render_template "$config_home/tmux/theme.conf.tmpl" "$config_home/tmux/theme.conf"
 render_template "$config_home/nvim/lua/generated-theme.lua.tmpl" "$config_home/nvim/lua/generated-theme.lua"
 if [ "$THEME_NAME" = platinum-night ]; then
@@ -134,13 +149,39 @@ else
 fi
 render_template "$config_home/niri/theme.kdl.tmpl" "$config_home/niri/theme.kdl"
 render_template "$config_home/quickshell/theme.js.tmpl" "$config_home/quickshell/theme.js"
-render_template "$theme_dir/dms-theme.json.tmpl" "$config_home/DankMaterialShell/themes/desktop-palette/theme.json"
+case "$THEME_NAME" in
+  dms-wallpaper) ;;
+  anthracite-bordeaux-dark|anthracite-bordeaux-light)
+    install -m 0644 "$theme_dir/dms-anthracite-bordeaux-pair.json" "$config_home/DankMaterialShell/themes/desktop-palette/theme.json"
+    ;;
+  gruvbox-soft-dark|gruvbox-soft-light)
+    install -m 0644 "$theme_dir/dms-catppuccin-pair.json" "$config_home/DankMaterialShell/themes/desktop-palette/theme.json"
+    ;;
+  *) render_template "$theme_dir/dms-theme.json.tmpl" "$config_home/DankMaterialShell/themes/desktop-palette/theme.json" ;;
+esac
 render_template "$config_home/gtk-3.0/settings.ini.tmpl" "$config_home/gtk-3.0/settings.ini"
 render_template "$config_home/gtk-3.0/gtk.css.tmpl" "$config_home/gtk-3.0/gtk.css"
 render_template "$config_home/gtk-4.0/settings.ini.tmpl" "$config_home/gtk-4.0/settings.ini"
 render_template "$config_home/gtk-4.0/gtk.css.tmpl" "$config_home/gtk-4.0/gtk.css"
+if [ "$THEME_NAME" = lackluster ]; then
+  for gtk_version in 3.0 4.0; do
+    render_template "$theme_dir/lackluster-gtk-settings.ini.tmpl" "$config_home/gtk-$gtk_version/settings.ini"
+    render_template "$theme_dir/lackluster-gtk.css.tmpl" "$config_home/gtk-$gtk_version/gtk.css"
+  done
+fi
+if [ "$THEME_NAME" = vague ]; then
+  for gtk_version in 3.0 4.0; do
+    render_template "$theme_dir/vague-gtk-settings.ini.tmpl" "$config_home/gtk-$gtk_version/settings.ini"
+    printf '@import url("%s");\n' "$HOME/.local/share/themes/Vague/gtk-$gtk_version/gtk.css" > "$config_home/gtk-$gtk_version/gtk.css"
+  done
+fi
 render_template "$config_home/environment.d/90-cyberdream.conf.tmpl" "$config_home/environment.d/90-cyberdream.conf"
-render_template "$config_home/starship.toml.tmpl" "$config_home/starship.toml"
+case "$THEME_NAME" in
+  lackluster|vague|anthracite-bordeaux-dark|anthracite-bordeaux-light)
+    render_template "$theme_dir/anthracite-bordeaux-starship.toml.tmpl" "$config_home/starship.toml"
+    ;;
+  *) render_template "$config_home/starship.toml.tmpl" "$config_home/starship.toml" ;;
+esac
 render_template "$theme_dir/zsh-syntax.zsh.tmpl" "$config_home/zsh/theme.zsh"
 render_template "$theme_dir/fastfetch/config.jsonc.tmpl" "$config_home/fastfetch/config.jsonc"
 render_template "$config_home/tealdeer/config.toml.tmpl" "$config_home/tealdeer/config.toml"
@@ -153,6 +194,10 @@ fi
 render_template "$config_home/lazygit/config.yml.tmpl" "$config_home/lazygit/config.yml"
 if [ -f "$config_home/spicetify/Themes/Desktop/user.css" ]; then
   render_template "$theme_dir/spicetify-color.ini.tmpl" "$config_home/spicetify/Themes/Desktop/color.ini"
+fi
+
+if [ -f "$config_home/bat/themes/$THEME_SYNTAX.tmTheme" ]; then
+  printf '%s\n' "--theme=\"$THEME_SYNTAX\"" > "$config_home/bat/config"
 fi
 
 # Delta uses bat's native syntax themes plus palette-specific decorations.
@@ -171,34 +216,33 @@ fi
 
 vivaldi_dir="$theme_dir/vivaldi/$THEME_NAME"
 vivaldi_zip="$theme_dir/vivaldi/$THEME_NAME.zip"
-render_template "$theme_dir/vivaldi/settings.json.tmpl" "$vivaldi_dir/settings.json"
-if command -v zip >/dev/null 2>&1; then
-  (cd "$vivaldi_dir" && zip -q -FS "$vivaldi_zip" settings.json)
-fi
+case "$THEME_NAME" in
+  anthracite-bordeaux-dark|anthracite-bordeaux-light)
+    # Refresh both registered variants, not just the currently selected one.
+    for variant in dark light; do
+      (
+        set -a
+        . "$presets_dir/anthracite-bordeaux-$variant.env"
+        set +a
+        variant_dir="$theme_dir/vivaldi/$THEME_NAME"
+        render_template "$theme_dir/anthracite-bordeaux-vivaldi.json.tmpl" "$variant_dir/settings.json"
+        if command -v zip >/dev/null 2>&1; then
+          (cd "$variant_dir" && zip -q -FS "$theme_dir/vivaldi/$THEME_NAME.zip" settings.json)
+        fi
+      )
+    done
+    ;;
+  *)
+    render_template "$theme_dir/vivaldi/settings.json.tmpl" "$vivaldi_dir/settings.json"
+    if command -v zip >/dev/null 2>&1; then
+      (cd "$vivaldi_dir" && zip -q -FS "$vivaldi_zip" settings.json)
+    fi
+    ;;
+esac
 
-# Register the generated theme when Vivaldi is closed. Keep a one-time backup
-# because Vivaldi rewrites this JSON while running.
-vivaldi_prefs="$config_home/vivaldi/Default/Preferences"
-if command -v jq >/dev/null 2>&1 && [ -f "$vivaldi_prefs" ] && ! pgrep -x vivaldi-bin >/dev/null 2>&1; then
-  vivaldi_backup="$vivaldi_prefs.before-cyberdream"
-  if [ ! -f "$vivaldi_backup" ]; then
-    cp -p "$vivaldi_prefs" "$vivaldi_backup"
-  fi
-
-  vivaldi_tmp=$(mktemp)
-  jq --slurpfile selected_theme "$vivaldi_dir/settings.json" '
-    .vivaldi.themes.user = (
-      (.vivaldi.themes.user // [])
-      | map(select(.id != $selected_theme[0].id))
-      + [$selected_theme[0]]
-    )
-    | .vivaldi.themes.current = $selected_theme[0].id
-    | .vivaldi.theme.schedule.o_s.dark = $selected_theme[0].id
-    | .vivaldi.theme.schedule.o_s.light = $selected_theme[0].id
-  ' "$vivaldi_prefs" > "$vivaldi_tmp"
-  chmod --reference="$vivaldi_prefs" "$vivaldi_tmp"
-  mv "$vivaldi_tmp" "$vivaldi_prefs"
-fi
+# Vivaldi's native UI theme is intentionally independent of the desktop mode.
+# Generate importable themes above, but never rewrite the browser profile or
+# inject UI CSS when switching the desktop palette.
 
 # Touch the importing stylesheet so Waybar notices imported theme changes.
 if [ -f "$config_home/waybar/style.css" ]; then
@@ -210,12 +254,18 @@ fi
 
 # Keep DMS on the same light/dark mode as the selected desktop palette. The
 # custom theme JSON above is watched by DMS and reloads the bar colors live.
-if command -v dms >/dev/null 2>&1; then
+if [ "${APPLY_THEME_SYNC_DMS:-1}" != 0 ] && command -v dms >/dev/null 2>&1; then
   case "$THEME_COLOR_SCHEME" in
     prefer-light) dms_mode=light ;;
     *) dms_mode=dark ;;
   esac
   dms ipc call theme "$dms_mode" >/dev/null 2>&1 || true
+  case "$THEME_NAME" in
+    vague|kanagawa-paper-dark|kanagawa-paper-light|brutalist-sunset)
+      dms ipc call settings set fontFamily "$THEME_FONT" >/dev/null 2>&1 || true
+      dms ipc call settings set monoFontFamily "$THEME_FONT" >/dev/null 2>&1 || true
+      ;;
+  esac
 fi
 
 if command -v makoctl >/dev/null 2>&1 && pgrep -x mako >/dev/null 2>&1; then

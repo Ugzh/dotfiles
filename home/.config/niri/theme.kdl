@@ -2,8 +2,8 @@
 layout {
     focus-ring {
         width 3
-        active-gradient from="#cba6f7" to="#b4befe" angle=45
-        inactive-color "#6c7086"
+        active-gradient from="#6e94b2" to="#b4d4cf" angle=45
+        inactive-color "#333738"
     }
 
     shadow {
@@ -11,12 +11,12 @@ layout {
         softness 28
         spread 3
         offset x=0 y=6
-        color "#11111b99"
+        color "#0b0b0c99"
     }
 }
 
 cursor {
-    xcursor-theme "catppuccin-mocha-mauve-cursors"
+    xcursor-theme "Adwaita"
     xcursor-size 24
 }
 

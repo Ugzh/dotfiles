@@ -24,6 +24,8 @@ ShellRoot {
         { key: "platinum-night", name: "Platinum Night", subtitle: "Sora · argent · nocturne", image: Quickshell.env("THEME_PICKER_PLATINUM_NIGHT_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/setup-exe.jpg", colors: ["#0e1018", "#80c8e0", "#8898b8", "#d4b878"] },
         { key: "oxocarbon", name: "Oxocarbon", subtitle: "IBM · industriel · électrique", image: Quickshell.env("THEME_PICKER_OXOCARBON_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#161616", "#78a9ff", "#3ddbd9", "#ff7eb6"] },
         { key: "seoul256-dark", name: "Seoul256 Dark", subtitle: "Charbon · pastel · feutré", image: Quickshell.env("THEME_PICKER_SEOUL256_DARK_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#4b4b4b", "#96bbdc", "#e07798", "#e0bb71"] },
+        { key: "brutalist-sunset", name: "Brutalist Sunset", subtitle: "Béton · sable · soleil orange", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNSET_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#1c1d16", "#ff8218", "#d1a06a", "#e5d6c1"] },
+        { key: "brutalist-sunrise", name: "Brutalist Sunrise", subtitle: "Sable clair · terracotta", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNRISE_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#ede2c8", "#c2551d", "#8a6a2f", "#332f1e"] },
         { key: "cool-panda", name: "Cool Panda", subtitle: "Noir · turquoise · électrique", image: Quickshell.env("THEME_PICKER_COOL_PANDA_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#212121", "#14dbc4", "#e6789e", "#92a3ff"] }
     ]
     readonly property var uiTheme: {

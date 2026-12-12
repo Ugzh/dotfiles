@@ -1,0 +1,2 @@
+/* GTK's built-in light stylesheet; palette overrides remain in ~/.config/gtk-4.0. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");

@@ -1,0 +1,51 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #141415;
+@define-color theme_fg_color #cdcdcd;
+@define-color theme_base_color #1c1c24;
+@define-color theme_text_color #cdcdcd;
+@define-color theme_selected_bg_color #6e94b2;
+@define-color theme_selected_fg_color #141415;
+@define-color accent_color #b4d4cf;
+@define-color accent_bg_color #6e94b2;
+@define-color accent_fg_color #141415;
+@define-color window_bg_color #141415;
+@define-color window_fg_color #cdcdcd;
+@define-color view_bg_color #141415;
+@define-color view_fg_color #cdcdcd;
+@define-color headerbar_bg_color #1c1c24;
+@define-color headerbar_fg_color #cdcdcd;
+@define-color card_bg_color #1c1c24;
+@define-color popover_bg_color #1c1c24;
+@define-color popover_fg_color #cdcdcd;
+@define-color dialog_bg_color #1c1c24;
+@define-color dialog_fg_color #cdcdcd;
+@define-color borders #333738;
+@define-color warning_color #f3be7c;
+@define-color error_color #d8647e;
+@define-color success_color #7fa563;
+
+.background, window, dialog {
+  background-color: #141415;
+  color: #cdcdcd;
+}
+.view, textview, textview text, entry {
+  background-color: #1c1c24;
+  color: #cdcdcd;
+}
+headerbar, .titlebar, popover, menu {
+  background-image: none;
+  background-color: #1c1c24;
+  color: #cdcdcd;
+}
+button {
+  background-image: none;
+  background-color: #252530;
+  border-color: #333738;
+  color: #cdcdcd;
+}
+button:hover { background-color: #333738; }
+button.suggested-action, selection {
+  background-color: #6e94b2;
+  color: #141415;
+}

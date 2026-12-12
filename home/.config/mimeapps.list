@@ -1,15 +1,11 @@
 
 [Default Applications]
-text/html=vivaldi-stable.desktop
-x-scheme-handler/http=vivaldi-stable.desktop
-x-scheme-handler/https=vivaldi-stable.desktop
-x-scheme-handler/about=vivaldi-stable.desktop
-x-scheme-handler/unknown=vivaldi-stable.desktop
+text/html=ardia.desktop
+x-scheme-handler/http=ardia.desktop
+x-scheme-handler/https=ardia.desktop
+x-scheme-handler/about=ardia.desktop
+x-scheme-handler/unknown=ardia.desktop
 x-scheme-handler/obsidian=obsidian.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
 application/pdf=org.gnome.Papers.desktop
-x-scheme-handler/zaap=ankama-zaap.desktop
-x-scheme-handler/ganymede=ganymede-handler.desktop
 x-scheme-handler/codex=chatgpt.desktop
-x-scheme-handler/jay=jay-url-handler.desktop
-x-scheme-handler/beacode=jay-url-handler.desktop

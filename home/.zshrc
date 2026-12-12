@@ -1,6 +1,10 @@
 # Keep the first occurrence of each entry whenever a tool updates PATH.
 typeset -U path PATH
 
+# Old terminals and tmux may still export paths for the removed installations.
+path=("${(@)path:#$HOME/.nvm/versions/node/*/bin}")
+path=("${(@)path:#/home/linuxbrew/.linuxbrew/*bin}")
+unset NVM_DIR NVM_BIN NVM_INC
 path=("$HOME/.local/bin" $path)
 export EDITOR="nvim"
 export VISUAL="nvim"
@@ -200,21 +204,6 @@ if command -v starship >/dev/null 2>&1; then
 fi
 
 
-# ==================================================
-# NVM
-# ==================================================
-
-export NVM_DIR="$HOME/.nvm"
-
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  source "$NVM_DIR/nvm.sh"
-fi
-
-if [[ -s "$NVM_DIR/bash_completion" ]]; then
-  source "$NVM_DIR/bash_completion"
-fi
-
-
 export BUN_INSTALL="$HOME/.bun"
 
 if [[ -d "$BUN_INSTALL/bin" ]]; then
@@ -255,10 +244,6 @@ if [[ -f "$HOME/.local/share/zsh/plugins/zsh-history-substring-search/zsh-histor
 fi
 
 
-if command -v pitchfork >/dev/null 2>&1; then
-  eval "$(pitchfork activate zsh)"
-fi
-
 if [[ -f "$HOME/.atuin/bin/env" ]]; then
   source "$HOME/.atuin/bin/env"
 fi
@@ -278,16 +263,9 @@ if [[ -d "$HOME/.spicetify" ]]; then
   path+=("$HOME/.spicetify")
 fi
 
-if [[ -o interactive && -t 1 && -z ${FASTFETCH_SHOWN:-} ]] && command -v fastfetch >/dev/null 2>&1; then
-  export FASTFETCH_SHOWN=1
-  fastfetch
-fi
-
 export PATH="$HOME/.beacode/bin:$PATH"
 
 if [[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   [[ -r "$HOME/.config/zsh/theme.zsh" ]] && source "$HOME/.config/zsh/theme.zsh"
 fi
-
-[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"

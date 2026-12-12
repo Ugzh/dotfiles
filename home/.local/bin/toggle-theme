@@ -18,6 +18,9 @@ case "${THEME_MODE:-obsidian-rose}" in
   nord) exec /home/Ugzher/.local/bin/apply-theme seoul256-dark ;;
   seoul256-dark) exec /home/Ugzher/.local/bin/apply-theme cool-panda ;;
   cool-panda) exec /home/Ugzher/.local/bin/apply-theme platinum-night ;;
-  platinum-night) exec /home/Ugzher/.local/bin/apply-theme obsidian-rose ;;
+  platinum-night) exec /home/Ugzher/.local/bin/apply-theme anthracite-bordeaux-dark ;;
+  anthracite-bordeaux-dark) exec /home/Ugzher/.local/bin/apply-theme anthracite-bordeaux-light ;;
+  anthracite-bordeaux-light) exec /home/Ugzher/.local/bin/apply-theme vague ;;
+  vague) exec /home/Ugzher/.local/bin/apply-theme obsidian-rose ;;
   *) exec /home/Ugzher/.local/bin/apply-theme obsidian-rose ;;
 esac

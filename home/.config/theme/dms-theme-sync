@@ -1,0 +1,58 @@
+#!/usr/bin/env sh
+set -eu
+
+theme_env="${XDG_CONFIG_HOME:-$HOME/.config}/theme/current.env"
+
+if [ ! -r "$theme_env" ] || ! command -v dms >/dev/null 2>&1; then
+  exit 0
+fi
+
+# DMS is authoritative. Re-read its live mode after applying a palette so that
+# a second toggle during rendering cannot leave the desktop on the first one.
+while :; do
+  if ! mode=$(dms ipc call theme getMode 2>/dev/null); then
+    exit 0
+  fi
+  case "$mode" in
+    light|dark) ;;
+    *) exit 0 ;;
+  esac
+
+  . "$theme_env"
+  current=${THEME_NAME:-}
+  case "$current" in
+    dms-wallpaper|lackluster|vague|catppuccin-mocha) exit 0 ;;
+    anthracite-bordeaux-dark|anthracite-bordeaux-light) family=anthracite-bordeaux ;;
+    kanagawa-paper-dark|kanagawa-paper-light) family=kanagawa-paper ;;
+    brutalist-sunset|brutalist-sunrise) family=brutalist ;;
+    *) family=gruvbox-soft ;;
+  esac
+  # The Brutalist variants are named after the wallpaper palette instead of
+  # dark/light, so map the family mode onto sunset/sunrise explicitly.
+  case "$family" in
+    brutalist)
+      case "$mode" in
+        dark) target=brutalist-sunset ;;
+        light) target=brutalist-sunrise ;;
+      esac
+      ;;
+    *) target="$family-$mode" ;;
+  esac
+
+  if [ "$current" = "$target" ]; then
+    exit 0
+  fi
+
+  # Never echo an older mode back to DMS while handling a DMS mode change.
+  case "$family" in
+    anthracite-bordeaux)
+      APPLY_THEME_SYNC_DMS=0 "$HOME/.local/bin/apply-theme" "$target"
+      ;;
+    kanagawa-paper|brutalist)
+      APPLY_THEME_SYNC_DMS=0 APPLY_THEME_WALLPAPER=0 "$HOME/.local/bin/apply-theme" "$target"
+      ;;
+    *)
+      APPLY_THEME_SYNC_DMS=0 APPLY_THEME_WALLPAPER=0 "$HOME/.local/bin/apply-theme" "$target"
+      ;;
+  esac
+done
