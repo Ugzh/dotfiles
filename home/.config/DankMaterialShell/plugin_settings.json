@@ -1,0 +1,102 @@
+{
+  "quickCapture": {
+    "enabled": true
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "=",
+    "calcEngine": "qalc"
+  },
+  "webSearch": {
+    "enabled": true,
+    "defaultEngine": "duckduckgo",
+    "searchEngines": [],
+    "disabledEngines": []
+  },
+  "quickLinks": {
+    "enabled": true,
+    "links": [
+      {
+        "name": "ChatGPT",
+        "keywords": "chat chatgpt ia ai",
+        "url": "https://chatgpt.com/",
+        "icon": "material:chat"
+      },
+      {
+        "name": "Localhost",
+        "keywords": "lh localhost",
+        "url": "http://localhost:{raw}",
+        "icon": "material:developer_mode"
+      },
+      {
+        "name": "DuckDuckGo",
+        "keywords": "ddg web recherche",
+        "url": "https://duckduckgo.com/?q={query}",
+        "icon": "material:travel_explore"
+      },
+      {
+        "name": "GitHub",
+        "keywords": "github gh git code",
+        "url": "https://github.com/search?q={query}",
+        "icon": "material:code"
+      },
+      {
+        "name": "Gmail",
+        "keywords": "gmail mail email",
+        "url": "https://mail.google.com/",
+        "icon": "material:mail"
+      },
+      {
+        "name": "Google Agenda",
+        "keywords": "agenda calendrier calendar",
+        "url": "https://calendar.google.com/",
+        "icon": "material:calendar_month"
+      },
+      {
+        "name": "YouTube",
+        "keywords": "youtube yt video",
+        "url": "https://www.youtube.com/results?search_query={query}",
+        "icon": "material:smart_display"
+      },
+      {
+        "name": "Google Maps",
+        "keywords": "maps map itineraire",
+        "url": "https://www.google.com/maps/search/{query}",
+        "icon": "material:map"
+      },
+      {
+        "name": "Traduire",
+        "keywords": "trad translate traduction",
+        "url": "https://www.deepl.com/translator#auto/fr/{query}",
+        "icon": "material:translate"
+      },
+      {
+        "name": "Whatsapp",
+        "keywords": "whatsapp",
+        "url": "https://web.whatsapp.com",
+        "icon": "material:forum"
+      }
+    ]
+  },
+  "spotifySearch": {
+    "enabled": true
+  },
+  "snippets": {
+    "enabled": true
+  },
+  "clipboardSearch": {
+    "enabled": true
+  },
+  "emojiSearch": {
+    "enabled": true
+  },
+  "systemActions": {
+    "enabled": true
+  },
+  "browserSearch": {
+    "enabled": true
+  },
+  "wallpaperCarousel": {
+    "enabled": true
+  }
+}
