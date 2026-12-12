@@ -15,18 +15,18 @@ ShellRoot {
     readonly property var visibleThemes: themes.slice(pageStart, Math.min(pageStart + pageSize, themes.length))
     readonly property string activeTheme: Quickshell.env("THEME_PICKER_ACTIVE")
     readonly property var themes: [
-        { key: "obsidian-rose", name: "Obsidian Rose", subtitle: "Noir profond · vert acide", image: Quickshell.env("THEME_PICKER_OBSIDIAN_ROSE_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/dragon.jpg", colors: ["#0d0911", "#c7f36b", "#b48ead", "#78dba9"] },
-        { key: "catppuccin-mocha", name: "Catppuccin Mocha", subtitle: "Doux · mauve · nocturne", image: Quickshell.env("THEME_PICKER_CATPPUCCIN_MOCHA_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#1e1e2e", "#cba6f7", "#f38ba8", "#89b4fa"] },
-        { key: "gruvbox-soft-dark", name: "Gruvbox Dark", subtitle: "Chaud · sombre · organique", image: Quickshell.env("THEME_PICKER_GRUVBOX_SOFT_DARK_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#32302f", "#d79921", "#d65d0e", "#689d6a"] },
-        { key: "melange-dark", name: "Melange Dark", subtitle: "Terre · ambre · feutré", image: Quickshell.env("THEME_PICKER_MELANGE_DARK_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#292522", "#e49b5d", "#78997a", "#7f91b2"] },
-        { key: "gruvbox-soft-light", name: "Gruvbox Light", subtitle: "Sable · doré · lumineux", image: Quickshell.env("THEME_PICKER_GRUVBOX_SOFT_LIGHT_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/gruvbox_light.jpg", colors: ["#f2e5bc", "#b57614", "#af3a03", "#79740e"] },
-        { key: "nord", name: "Nord", subtitle: "Polaire · feutré · bleuté", image: Quickshell.env("THEME_PICKER_NORD_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#2e3440", "#88c0d0", "#81a1c1", "#b48ead"] },
-        { key: "platinum-night", name: "Platinum Night", subtitle: "Sora · argent · nocturne", image: Quickshell.env("THEME_PICKER_PLATINUM_NIGHT_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/setup-exe.jpg", colors: ["#0e1018", "#80c8e0", "#8898b8", "#d4b878"] },
-        { key: "oxocarbon", name: "Oxocarbon", subtitle: "IBM · industriel · électrique", image: Quickshell.env("THEME_PICKER_OXOCARBON_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#161616", "#78a9ff", "#3ddbd9", "#ff7eb6"] },
-        { key: "seoul256-dark", name: "Seoul256 Dark", subtitle: "Charbon · pastel · feutré", image: Quickshell.env("THEME_PICKER_SEOUL256_DARK_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#4b4b4b", "#96bbdc", "#e07798", "#e0bb71"] },
-        { key: "brutalist-sunset", name: "Brutalist Sunset", subtitle: "Béton · sable · soleil orange", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNSET_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#1c1d16", "#ff8218", "#d1a06a", "#e5d6c1"] },
-        { key: "brutalist-sunrise", name: "Brutalist Sunrise", subtitle: "Sable clair · terracotta", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNRISE_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#ede2c8", "#c2551d", "#8a6a2f", "#332f1e"] },
-        { key: "cool-panda", name: "Cool Panda", subtitle: "Noir · turquoise · électrique", image: Quickshell.env("THEME_PICKER_COOL_PANDA_WALLPAPER") || "/home/Ugzher/Pictures/Wallpapers/catppuccin.png", colors: ["#212121", "#14dbc4", "#e6789e", "#92a3ff"] }
+        { key: "obsidian-rose", name: "Obsidian Rose", subtitle: "Noir profond · vert acide", image: Quickshell.env("THEME_PICKER_OBSIDIAN_ROSE_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/dragon.jpg", colors: ["#0d0911", "#c7f36b", "#b48ead", "#78dba9"] },
+        { key: "catppuccin-mocha", name: "Catppuccin Mocha", subtitle: "Doux · mauve · nocturne", image: Quickshell.env("THEME_PICKER_CATPPUCCIN_MOCHA_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/catppuccin.png", colors: ["#1e1e2e", "#cba6f7", "#f38ba8", "#89b4fa"] },
+        { key: "gruvbox-soft-dark", name: "Gruvbox Dark", subtitle: "Chaud · sombre · organique", image: Quickshell.env("THEME_PICKER_GRUVBOX_SOFT_DARK_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#32302f", "#d79921", "#d65d0e", "#689d6a"] },
+        { key: "melange-dark", name: "Melange Dark", subtitle: "Terre · ambre · feutré", image: Quickshell.env("THEME_PICKER_MELANGE_DARK_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#292522", "#e49b5d", "#78997a", "#7f91b2"] },
+        { key: "gruvbox-soft-light", name: "Gruvbox Light", subtitle: "Sable · doré · lumineux", image: Quickshell.env("THEME_PICKER_GRUVBOX_SOFT_LIGHT_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/gruvbox_light.jpg", colors: ["#f2e5bc", "#b57614", "#af3a03", "#79740e"] },
+        { key: "nord", name: "Nord", subtitle: "Polaire · feutré · bleuté", image: Quickshell.env("THEME_PICKER_NORD_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/catppuccin.png", colors: ["#2e3440", "#88c0d0", "#81a1c1", "#b48ead"] },
+        { key: "platinum-night", name: "Platinum Night", subtitle: "Sora · argent · nocturne", image: Quickshell.env("THEME_PICKER_PLATINUM_NIGHT_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/setup-exe.jpg", colors: ["#0e1018", "#80c8e0", "#8898b8", "#d4b878"] },
+        { key: "oxocarbon", name: "Oxocarbon", subtitle: "IBM · industriel · électrique", image: Quickshell.env("THEME_PICKER_OXOCARBON_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/catppuccin.png", colors: ["#161616", "#78a9ff", "#3ddbd9", "#ff7eb6"] },
+        { key: "seoul256-dark", name: "Seoul256 Dark", subtitle: "Charbon · pastel · feutré", image: Quickshell.env("THEME_PICKER_SEOUL256_DARK_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/gruvbox_dark.jpg", colors: ["#4b4b4b", "#96bbdc", "#e07798", "#e0bb71"] },
+        { key: "brutalist-sunset", name: "Brutalist Sunset", subtitle: "Béton · sable · soleil orange", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNSET_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#1c1d16", "#ff8218", "#d1a06a", "#e5d6c1"] },
+        { key: "brutalist-sunrise", name: "Brutalist Sunrise", subtitle: "Sable clair · terracotta", image: Quickshell.env("THEME_PICKER_BRUTALIST_SUNRISE_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/Brutalist Desert Sunset Gateway.webp", colors: ["#ede2c8", "#c2551d", "#8a6a2f", "#332f1e"] },
+        { key: "cool-panda", name: "Cool Panda", subtitle: "Noir · turquoise · électrique", image: Quickshell.env("THEME_PICKER_COOL_PANDA_WALLPAPER") || Qt.homePath() + "/Pictures/Wallpapers/catppuccin.png", colors: ["#212121", "#14dbc4", "#e6789e", "#92a3ff"] }
     ]
     readonly property var uiTheme: {
         for (let index = 0; index < themes.length; index++) {
@@ -51,7 +51,7 @@ ShellRoot {
             return
 
         const theme = themes[selectedIndex]
-        Quickshell.execDetached(["/home/Ugzher/.local/bin/apply-theme", theme.key])
+        Quickshell.execDetached(["sh", "-c", `exec \"$HOME/.local/bin/apply-theme\" "${theme.key}"`])
         Qt.quit()
     }
 

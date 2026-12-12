@@ -8,19 +8,19 @@ if [ -f "$theme_env" ]; then
 fi
 
 case "${THEME_MODE:-obsidian-rose}" in
-  obsidian-rose) exec /home/Ugzher/.local/bin/apply-theme catppuccin-mocha ;;
-  catppuccin-mocha) exec /home/Ugzher/.local/bin/apply-theme gruvbox-soft-dark ;;
-  gruvbox-soft-dark) exec /home/Ugzher/.local/bin/apply-theme melange-dark ;;
-  melange-dark) exec /home/Ugzher/.local/bin/apply-theme gruvbox-soft-light ;;
-  gruvbox-soft-light) exec /home/Ugzher/.local/bin/apply-theme elysia-light ;;
-  elysia-light) exec /home/Ugzher/.local/bin/apply-theme elysia-dark ;;
-  elysia-dark) exec /home/Ugzher/.local/bin/apply-theme nord ;;
-  nord) exec /home/Ugzher/.local/bin/apply-theme seoul256-dark ;;
-  seoul256-dark) exec /home/Ugzher/.local/bin/apply-theme cool-panda ;;
-  cool-panda) exec /home/Ugzher/.local/bin/apply-theme platinum-night ;;
-  platinum-night) exec /home/Ugzher/.local/bin/apply-theme anthracite-bordeaux-dark ;;
-  anthracite-bordeaux-dark) exec /home/Ugzher/.local/bin/apply-theme anthracite-bordeaux-light ;;
-  anthracite-bordeaux-light) exec /home/Ugzher/.local/bin/apply-theme vague ;;
-  vague) exec /home/Ugzher/.local/bin/apply-theme obsidian-rose ;;
-  *) exec /home/Ugzher/.local/bin/apply-theme obsidian-rose ;;
+  obsidian-rose) exec $HOME/.local/bin/apply-theme catppuccin-mocha ;;
+  catppuccin-mocha) exec $HOME/.local/bin/apply-theme gruvbox-soft-dark ;;
+  gruvbox-soft-dark) exec $HOME/.local/bin/apply-theme melange-dark ;;
+  melange-dark) exec $HOME/.local/bin/apply-theme gruvbox-soft-light ;;
+  gruvbox-soft-light) exec $HOME/.local/bin/apply-theme elysia-light ;;
+  elysia-light) exec $HOME/.local/bin/apply-theme elysia-dark ;;
+  elysia-dark) exec $HOME/.local/bin/apply-theme nord ;;
+  nord) exec $HOME/.local/bin/apply-theme seoul256-dark ;;
+  seoul256-dark) exec $HOME/.local/bin/apply-theme cool-panda ;;
+  cool-panda) exec $HOME/.local/bin/apply-theme platinum-night ;;
+  platinum-night) exec $HOME/.local/bin/apply-theme anthracite-bordeaux-dark ;;
+  anthracite-bordeaux-dark) exec $HOME/.local/bin/apply-theme anthracite-bordeaux-light ;;
+  anthracite-bordeaux-light) exec $HOME/.local/bin/apply-theme vague ;;
+  vague) exec $HOME/.local/bin/apply-theme obsidian-rose ;;
+  *) exec $HOME/.local/bin/apply-theme obsidian-rose ;;
 esac

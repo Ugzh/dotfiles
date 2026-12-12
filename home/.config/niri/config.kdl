@@ -384,7 +384,7 @@ binds {
       spawn "dms" "ipc" "call" "clipboard" "toggle";
     }
 
-    Alt+V hotkey-overlay-title="Color Picker" { spawn "/home/Ugzher/.local/bin/color-picker"; }
+    Alt+V hotkey-overlay-title="Color Picker" { spawn-sh "exec \"$HOME/.local/bin/color-picker\""; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+RETURN hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
@@ -392,15 +392,15 @@ binds {
     Mod+Shift+S repeat=false hotkey-overlay-title="Snippets: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" ";"; }
     Mod+Shift+B repeat=false hotkey-overlay-title="Vivaldi Search: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "tab "; }
     Mod+Alt+E repeat=false hotkey-overlay-title="Emoji & Symbols: DMS" { spawn "dms" "ipc" "call" "spotlight" "openQuery" "em "; }
-    Mod+T repeat=false hotkey-overlay-title="Choose desktop theme" { spawn "/home/Ugzher/.local/bin/theme-menu"; }
+    Mod+T repeat=false hotkey-overlay-title="Choose desktop theme" { spawn-sh "exec \"$HOME/.local/bin/theme-menu\""; }
     Super+Shift+W repeat=false hotkey-overlay-title="Choose wallpaper: Carousel" { spawn "dms" "ipc" "call" "wallpaperCarousel" "toggle"; }
     Mod+Shift+Return hotkey-overlay-title="Power Menu: DMS" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    Mod+N repeat=false hotkey-overlay-title="New Note: Writer" { spawn "/home/Ugzher/.local/bin/quick-note"; }
+    Mod+N repeat=false hotkey-overlay-title="New Note: Writer" { spawn-sh "exec \"$HOME/.local/bin/quick-note\""; }
     Mod+Shift+N repeat=false hotkey-overlay-title="Quick Notes: DMS" { spawn "dms" "ipc" "call" "notepad" "toggle"; }
-    Mod+Alt+N repeat=false hotkey-overlay-title="Retrouver un brouillon" { spawn "/home/Ugzher/.local/bin/quick-note" "--list"; }
-    Mod+Alt+D repeat=false hotkey-overlay-title="Concentration : silence pendant 45 min" { spawn "/home/Ugzher/.local/bin/focus-mode"; }
+    Mod+Alt+N repeat=false hotkey-overlay-title="Retrouver un brouillon" { spawn-sh "exec \"$HOME/.local/bin/quick-note\" --list"; }
+    Mod+Alt+D repeat=false hotkey-overlay-title="Concentration : silence pendant 45 min" { spawn-sh "exec \"$HOME/.local/bin/focus-mode\""; }
     Mod+Alt+L repeat=false hotkey-overlay-title="Éclairage nocturne : activer/désactiver" { spawn "dms" "ipc" "call" "night" "toggle"; }
-    Mod+Alt+R repeat=false hotkey-overlay-title="Start/Stop Screen Recording" { spawn "/home/Ugzher/.local/bin/toggle-screen-recording"; }
+    Mod+Alt+R repeat=false hotkey-overlay-title="Start/Stop Screen Recording" { spawn-sh "exec \"$HOME/.local/bin/toggle-screen-recording\""; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

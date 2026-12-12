@@ -36,9 +36,9 @@ case "$choice" in
   'Vague') theme=vague ;;
   'Anthracite Bordeaux Dark') theme=anthracite-bordeaux-dark ;;
   'Anthracite Bordeaux Light') theme=anthracite-bordeaux-light ;;
-  'Ayu Dark') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py dark ;;
-  'Ayu Mirage') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py mirage ;;
-  'Ayu Light') exec /usr/bin/python3 /home/Ugzher/.config/theme/ayu-shell.py light ;;
+  'Ayu Dark') exec /usr/bin/python3 $HOME/.config/theme/ayu-shell.py dark ;;
+  'Ayu Mirage') exec /usr/bin/python3 $HOME/.config/theme/ayu-shell.py mirage ;;
+  'Ayu Light') exec /usr/bin/python3 $HOME/.config/theme/ayu-shell.py light ;;
   'Catppuccin Mocha') theme=catppuccin-mocha ;;
   'Elysia Dark') theme=elysia-dark ;;
   'Elysia Light') theme=elysia-light ;;
@@ -57,4 +57,4 @@ case "$choice" in
   *) exit 0 ;;
 esac
 
-exec /home/Ugzher/.local/bin/apply-theme "$theme"
+exec $HOME/.local/bin/apply-theme "$theme"

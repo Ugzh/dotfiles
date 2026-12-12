@@ -44,7 +44,7 @@ if [ -z "$focused_output" ]; then
     exit 1
 fi
 
-/home/Ugzher/.local/bin/wf-recorder \
+$HOME/.local/bin/wf-recorder \
     --output "$focused_output" \
     --file "$recorded_file" \
     --codec libopenh264 \
